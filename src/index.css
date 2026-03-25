@@ -1,0 +1,108 @@
+:root {
+  --bg-app: #F3F4F6;
+  --bg-header-footer: #E5E7EB;
+  --texto-header-footer: #374151;
+  --bg-calc: #FFFFFF;
+  --bg-display: #e2e8f0;
+  --text-display: #1e293b;
+  --shadow-display: inset 0px 2px 4px rgba(0,0,0,0.1);
+  --btn-num: #E5E7EB;
+  --highlight-color: #F97316;
+}
+
+[data-theme='dark'] {
+  --bg-app: #0F172A;
+  --bg-header-footer: #1E293B;
+  --texto-header-footer: #CBD5E1;
+  --bg-calc: #334155;
+  --bg-display: #1E293B;
+  --text-display: #60A5FA;
+  --shadow-display: inset 0px 4px 10px rgba(0,0,0,0.5), 0px 0px 15px rgba(56, 189, 248, 0.2);
+  --btn-num: #F1F5F9;
+  --highlight-color: #FB923C;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.cabecalho, .rodape {
+  background-color: var(--bg-header-footer);
+  color: var(--texto-header-footer);
+  transition: background-color 0.3s ease;
+}
+
+.container-geral {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.cabecalho {
+  padding: 1rem;
+  text-align: center;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+}
+
+.switch imput {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: var(--highlight-color);
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px); /* Move a bolinha para a direita */
+}
+
+.corpo {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-app);
+}
+
+.rodape {
+  padding: 1rem;
+  text-align: center;
+}
+
+.rodape p {
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
